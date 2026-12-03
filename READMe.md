@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Task Manager | Organize, Manage & Track Tasks
 
 > **Plan Better. Manage Tasks. Get Things Done.**
@@ -341,3 +342,6 @@ Before using this app in production, consider adding:
 ## Current Status
 
 The app is fully functional as a local-first prototype with isolated user accounts, real user-entered data, live analytics, deadline tracking, and reminder email triggers.
+=======
+# task-management-system# task-management-system
+>>>>>>> 8c56284a1f930d4962543b8e9f6abaada9f050a4

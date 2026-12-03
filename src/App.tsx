@@ -67,8 +67,11 @@ const SESSION_KEY = "clarity.session.v1";
 const tasksKeyFor = (userId: string) => `clarity.tasks.v1.${userId}`;
 const remindersKeyFor = (userId: string) => `clarity.reminders.v1.${userId}`;
 
+<<<<<<< HEAD
 const SITE_NAME = "Task Manager";
 const SITE_TAGLINE = "Plan Better. Manage Tasks. Get Things Done.";
+=======
+>>>>>>> 8c56284a1f930d4962543b8e9f6abaada9f050a4
 const DEFAULT_REMINDER_EMAIL = "pin.business2025@gmail.com";
 
 /* ---------- Deadline helpers ---------- */
@@ -114,11 +117,19 @@ const saveReminders = (uid: string, rs: ReminderLogEntry[]) =>
 
 /* ---------- Email trigger (mailto opens default mail client) ---------- */
 const triggerEmail = (t: TaskRow, toEmail: string) => {
+<<<<<<< HEAD
   const subject = `⏰ ${SITE_NAME} reminder · "${t.title}" — ${t.priority} · due ${formatDeadline(t.deadline)}`;
   const body =
 `Hi,
 
 This is an automated reminder from ${SITE_NAME} — ${SITE_TAGLINE}
+=======
+  const subject = `⏰ Clarity reminder · "${t.title}" — ${t.priority} · due ${formatDeadline(t.deadline)}`;
+  const body =
+`Hi,
+
+This is an automated reminder from Clarity (Task Integrity Console).
+>>>>>>> 8c56284a1f930d4962543b8e9f6abaada9f050a4
 
 Task: ${t.title}
 Owner: ${t.owner}
@@ -131,7 +142,11 @@ Time remaining: ${formatTimeLeft(t.deadline, t.completed)}
 This task has NOT been marked completed yet. Please finish it on time to satisfy the client SLA.
 
 Task ID: ${t.id}
+<<<<<<< HEAD
 — ${SITE_NAME} reminder engine`;
+=======
+— Clarity reminder engine`;
+>>>>>>> 8c56284a1f930d4962543b8e9f6abaada9f050a4
   const href = `mailto:${encodeURIComponent(toEmail)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   try {
     // Use a transient anchor so popup blockers don't interfere as much
@@ -222,6 +237,7 @@ export default function App() {
         * { scrollbar-width: thin; scrollbar-color:${dark ? "#2a2b32 transparent":"#d6cdc0 transparent"} }
         @keyframes slideUp { from { opacity:0; transform: translateY(10px) } to { opacity:1; transform: translateY(0) } }
         .anim-in { animation: slideUp .35s ease both }
+<<<<<<< HEAD
 
         /* ---- Fluid base typography + display scaling ---- */
         html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
@@ -240,6 +256,8 @@ export default function App() {
         @media (min-width: 2560px) { .pad-shell { padding-left: 80px !important; padding-right: 80px !important } @media (min-width: 3840px){ .pad-shell { padding-left: 120px !important; padding-right: 120px !important } } }
         /* prevent tiny screens from overflowing */
         @media (max-width: 380px) { body { font-size: 14px } }
+=======
+>>>>>>> 8c56284a1f930d4962543b8e9f6abaada9f050a4
       `}</style>
 
       {currentUser
@@ -304,7 +322,11 @@ function AuthScreen({ dark, setDark, onAuth }:{
       <header className={cn(
         "border-b", dark ? "border-[#23242c]" : "border-[#e1dad0]"
       )}>
+<<<<<<< HEAD
         <div className="max-w-[1300px] mx-auto px-5 md:px-10 pad-shell h-[70px] flex items-center justify-between">
+=======
+        <div className="max-w-[1300px] mx-auto px-5 md:px-10 h-[70px] flex items-center justify-between">
+>>>>>>> 8c56284a1f930d4962543b8e9f6abaada9f050a4
           <Brand dark={dark}/>
           <button
             onClick={()=>setDark(!dark)}
@@ -322,12 +344,21 @@ function AuthScreen({ dark, setDark, onAuth }:{
           dark ? "border-[#23242c] bg-[#15161b]" : "border-[#e4dacc] bg-[#fffdf8]")}>
           <div className="anim-in">
             <div className={cn("mono text-[11.5px] uppercase tracking-[0.18em] mb-6",
+<<<<<<< HEAD
               dark?"text-[#8e8e99]":"text-[#84766a]")}>{SITE_NAME}</div>
             <h1 className="fraunces fluid-h1" style={{fontWeight:300}}>
               Plan Better.<br/>Manage Tasks.<br/><em style={{fontStyle:"italic"}}>Get Things Done.</em>
             </h1>
             <p className={cn("mt-5 text-[14.5px] max-w-[440px]", dark?"text-[#a0a0ab]":"text-[#6f6660]")}>
               {SITE_NAME} records every task you complete and computes integrity, cycle time, and
+=======
+              dark?"text-[#8e8e99]":"text-[#84766a]")}>Task Integrity Console</div>
+            <h1 className="fraunces text-[46px] leading-[1.04]" style={{fontWeight:300}}>
+              Your tasks.<br/>Your data. <em style={{fontStyle:"italic"}}>Yours alone.</em>
+            </h1>
+            <p className={cn("mt-5 text-[14.5px] max-w-[440px]", dark?"text-[#a0a0ab]":"text-[#6f6660]")}>
+              Clarity records every task you complete and computes integrity, cycle time, and
+>>>>>>> 8c56284a1f930d4962543b8e9f6abaada9f050a4
               error rates — privately, per account. No seeded data. No mixing between users.
             </p>
           </div>
@@ -371,7 +402,11 @@ function AuthScreen({ dark, setDark, onAuth }:{
               </button>
             </div>
 
+<<<<<<< HEAD
             <h2 className="fraunces fluid-sec mb-1" style={{fontWeight:400}}>
+=======
+            <h2 className="fraunces text-[28px] leading-[1.1] mb-1" style={{fontWeight:400}}>
+>>>>>>> 8c56284a1f930d4962543b8e9f6abaada9f050a4
               {mode==="signup" ? "Start your clean ledger" : "Welcome back"}
             </h2>
             <p className={cn("text-[13px] mb-6", dark?"text-[#9696a2]":"text-[#766d62]")}>
@@ -379,9 +414,12 @@ function AuthScreen({ dark, setDark, onAuth }:{
                 ? "Fresh account, zero records. You build the data."
                 : "Pick up your private task ledger where you left off."}
             </p>
+<<<<<<< HEAD
             <p className={cn("lg:hidden -mt-4 mb-6 text-[11.5px] mono", dark?"text-[#8e8e99]":"text-[#84766a]")}>
               {SITE_TAGLINE}
             </p>
+=======
+>>>>>>> 8c56284a1f930d4962543b8e9f6abaada9f050a4
 
             {mode==="signup" && (
               <Field label="Name" dark={dark}>
@@ -749,7 +787,11 @@ function Dashboard({ user, dark, setDark, onLogout }:{
         "w-full border-b sticky top-0 z-40 backdrop-blur-xl",
         dark ? "bg-[#14151aee] border-[#23242c]" : "bg-[#f6f2eaf6] border-[#e1dad0]"
       )}>
+<<<<<<< HEAD
         <div className="max-w-[1300px] mx-auto px-5 md:px-10 pad-shell h-[70px] flex items-center justify-between gap-6">
+=======
+        <div className="max-w-[1300px] mx-auto px-5 md:px-10 h-[70px] flex items-center justify-between gap-6">
+>>>>>>> 8c56284a1f930d4962543b8e9f6abaada9f050a4
           <Brand dark={dark}/>
           <div className="hidden lg:flex items-center gap-5 text-[13px] mono">
             <span className={dark ? "text-[#9a9ba8]" : "text-[#857f77]"}>PRIVATE</span>
@@ -759,6 +801,7 @@ function Dashboard({ user, dark, setDark, onLogout }:{
             </span>
           </div>
 
+<<<<<<< HEAD
           <div className="flex items-center gap-2 gap-1.5 sm:gap-2">
             <button
               onClick={()=>setShowAdd(true)}
@@ -773,6 +816,17 @@ function Dashboard({ user, dark, setDark, onLogout }:{
               <span className="sm:hidden text-[15px] leading-none">+</span>
               <span className="hidden sm:inline">+ log task</span>
             </button>
+=======
+          <div className="flex items-center gap-2">
+            <button
+              onClick={()=>setShowAdd(true)}
+              className={cn(
+                "h-9 px-4 rounded-full text-[12.5px] mono transition",
+                dark ? "bg-[#e9e6dd] text-[#1a1b20] hover:bg-white"
+                     : "bg-[#1f1d19] text-[#f7f3ea] hover:bg-[#34302a]"
+              )}
+            >+ log task</button>
+>>>>>>> 8c56284a1f930d4962543b8e9f6abaada9f050a4
             <button
               onClick={()=>setShowReminderLog(true)}
               title="Reminders"
@@ -807,7 +861,11 @@ function Dashboard({ user, dark, setDark, onLogout }:{
 
       {/* Filters bar */}
       <div className={cn("border-b", dark ? "border-[#22242a]" : "border-[#e5ddd0]")}>
+<<<<<<< HEAD
         <div className="max-w-[1300px] mx-auto px-5 md:px-10 pad-shell py-[16px] flex flex-wrap gap-[14px] items-center">
+=======
+        <div className="max-w-[1300px] mx-auto px-5 md:px-10 py-[16px] flex flex-wrap gap-[14px] items-center">
+>>>>>>> 8c56284a1f930d4962543b8e9f6abaada9f050a4
           <div className={cn(
             "flex items-center rounded-full border p-[3px] text-[12.5px]",
             dark ? "border-[#2a2b33] bg-[#191a1f]" : "border-[#ddd2c0] bg-[#fbf8f2]"
@@ -877,11 +935,19 @@ function Dashboard({ user, dark, setDark, onLogout }:{
         </div>
       </div>
 
+<<<<<<< HEAD
       <main className="max-w-[1300px] mx-auto px-5 md:px-10 pad-shell py-8 md:py-12">
         {/* Headline */}
         <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
           <div>
             <div className="fraunces fluid-h1" style={{fontWeight: 300}}>
+=======
+      <main className="max-w-[1300px] mx-auto px-5 md:px-10 py-8 md:py-12">
+        {/* Headline */}
+        <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <div className="fraunces text-[34px] md:text-[41px] leading-[1.05]" style={{fontWeight: 300}}>
+>>>>>>> 8c56284a1f930d4962543b8e9f6abaada9f050a4
               {isEmpty ? <>Hello, <em style={{fontStyle:"italic"}}>{user.name.split(" ")[0]}</em></> :
                 <>Operations without <em style={{fontStyle:"italic"}}>mistakes</em></>}
             </div>
@@ -1214,8 +1280,13 @@ function Dashboard({ user, dark, setDark, onLogout }:{
           dark ? "border-[#25262d] text-[#8a8a96]" : "border-[#e1d6c5] text-[#837668]"
         )}>
           <div>
+<<<<<<< HEAD
             <span className="fraunces text-[17px] mr-2" style={{fontWeight:400}}>{SITE_NAME}</span>
             {SITE_TAGLINE} — isolated, local task ledger for {user.name}.
+=======
+            <span className="fraunces text-[17px] mr-2" style={{fontWeight:400}}>Clarity</span>
+            isolated, local task ledger for {user.name}.
+>>>>>>> 8c56284a1f930d4962543b8e9f6abaada9f050a4
           </div>
           <div className="mono text-[11px]">data scoped to account · never shared</div>
         </div>
@@ -1435,12 +1506,21 @@ function Brand({dark}:{dark:boolean}){
       <div className="h-9 w-9 rounded-[12px] flex items-center justify-center"
         style={{ background: dark ? "#1d2717" : "#e6eddb", border: "1px solid "+(dark?"#2d3c21":"#cad8b6") }}>
         <span className="fraunces text-[18px] font-[500] italic"
+<<<<<<< HEAD
           style={{ color: dark ? "#b8d594" : "#31481f" }}>T</span>
       </div>
       <div className="min-w-0">
         <div className="fraunces text-[19px] sm:text-[20px] leading-[24px] truncate" style={{ fontWeight: 500 }}>{SITE_NAME}</div>
         <div className={cn("text-[10px] sm:text-[11px] -mt-0.5 truncate hidden min-[480px]:block", dark ? "text-[#8d8d96]" : "text-[#847b71]")}>
           {SITE_TAGLINE}
+=======
+          style={{ color: dark ? "#b8d594" : "#31481f" }}>C</span>
+      </div>
+      <div>
+        <div className="fraunces text-[20px] leading-[26px]" style={{ fontWeight: 500 }}>Clarity</div>
+        <div className={cn("text-[11px] -mt-0.5", dark ? "text-[#8d8d96]" : "text-[#847b71]")}>
+          Task Integrity Console
+>>>>>>> 8c56284a1f930d4962543b8e9f6abaada9f050a4
         </div>
       </div>
     </div>
@@ -1494,7 +1574,11 @@ function EmptyState({dark, onAdd}:{dark:boolean, onAdd:()=>void}) {
         style={{ background: dark?"#1d2717":"#e6eddb" }}>
         <span className="fraunces text-[26px] italic" style={{color: dark?"#b8d594":"#31481f"}}>+</span>
       </div>
+<<<<<<< HEAD
       <h2 className="fraunces fluid-h2" style={{fontWeight:400}}>
+=======
+      <h2 className="fraunces text-[28px] md:text-[34px] leading-[1.1]" style={{fontWeight:400}}>
+>>>>>>> 8c56284a1f930d4962543b8e9f6abaada9f050a4
         Your private ledger starts empty
       </h2>
       <p className={cn("mt-3 text-[14px] max-w-[520px] mx-auto", dark?"text-[#9e9ea9]":"text-[#6f6660]")}>
@@ -1597,7 +1681,11 @@ function AddTaskModal({onClose, onSubmit, dark, defaultOwner}:{
               dark?"border-[#2b2c36] text-[#9a9aa6]":"border-[#ddd3c2] text-[#73685b]")}>esc</button>
         </div>
 
+<<<<<<< HEAD
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+=======
+        <div className="grid grid-cols-2 gap-4">
+>>>>>>> 8c56284a1f930d4962543b8e9f6abaada9f050a4
           <Field label="Date" dark={dark}>
             <input type="date" value={date} onChange={e=>setDate(e.target.value)} className={inputCls(dark)}/>
           </Field>
@@ -1782,7 +1870,11 @@ function KpiCard({ dark, label, value, sub, delta, tone, spark, invertSpark=fals
         </div>
       </div>
 
+<<<<<<< HEAD
       <div className="fraunces text-[28px] sm:text-[32px] xl:text-[36px] leading-[1.1] mt-[18px]" style={{ fontWeight: 400 }}>{value}</div>
+=======
+      <div className="fraunces text-[34px] leading-[40px] mt-[18px]" style={{ fontWeight: 400 }}>{value}</div>
+>>>>>>> 8c56284a1f930d4962543b8e9f6abaada9f050a4
       <div className={cn("text-[12.6px] mt-1", dark?"text-[#a1a1ae]":"text-[#70675c]")}>{sub}</div>
 
       <div className="mt-4 h-[36px] flex items-center">

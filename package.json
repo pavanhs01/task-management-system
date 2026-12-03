@@ -23,7 +23,11 @@
     "@vitejs/plugin-react": "5.1.1",
     "tailwindcss": "4.1.17",
     "typescript": "5.9.3",
+<<<<<<< HEAD
     "vite": "7.3.2",
+=======
+    "vite": "^7.3.6",
+>>>>>>> 8c56284a1f930d4962543b8e9f6abaada9f050a4
     "vite-plugin-singlefile": "2.3.0"
   }
 }
